@@ -30,7 +30,6 @@ void tmr0_isr() interrupt 1 {
 }
 
 void main(){
-
     TMOD = 0x01;
     TH0 = 0xFC;     /* for 1ms */
     TL0 = 0x18;
@@ -54,4 +53,5 @@ void main(){
  * †(2)
  * #n to be loaded in timer 0, calculation;
  * 65536 - 1000 = 64536 = 0xFC18
-*/
+ * ~ 1ms
+ */
