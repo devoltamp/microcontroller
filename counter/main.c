@@ -1,19 +1,22 @@
 #include <reg51.h>
 
-sbit LED_PIN = P1^0;    // Output pin P1.0 to toggle every 100 bottles
+sbit LED = P1^0;
+
+void tmr0_counter_isr(void) interrupt 1 {
+    LED = ~LED;         /* after 100 bottles */
+}
 
 void main(void)
 {
-    LED_PIN = 0;        // Initialize P1.0 to LOW
-    TMOD = 0x06;        // Counter 0 (C/T=1), Mode 2: 8-bit auto-reload (M1=1, M0=0)
-    TH0  = 0x9C;        // Load reload value: 256 - 100 = 156 (0x9C)
-    TL0  = 0x9C;        // Load initial count value
-    TR0  = 1;           // Start Counter 0 (receives pulses on P3.4 / T0)
+    LED = 0;
+    TMOD = 0x06;        /* counter 0, 8bit auto-reload */
+    TH0  = 0x9C;        /* reload value --> 256 - 100 = 156 (0x9C) */
+    TL0  = 0x9C;        /* load initial count value */
+    ET0  = 1;           /* enable counter 0 interrupt */
+    EA   = 1;           /* enable global interrupts */
+    TR0  = 1;           /* start Counter 0 -- P3.4 */
 
-    while (1)
-    {
-        while (TF0 == 0);   // Wait until 100 pulses are counted (TF0 sets on overflow)
-        TF0 = 0;            // Clear Timer/Counter 0 overflow flag
-        LED_PIN = ~LED_PIN; // Toggle status of P1.0 pin
+    while (1){
+        ;
     }
 }
