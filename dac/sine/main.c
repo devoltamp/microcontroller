@@ -46,4 +46,5 @@ void main(){
  * †(2)
  * #n to be loaded in timer 0, calculation;
  * 65536 - 1000 = 64536 = 0xFC18
+ * for 1ms
 */
