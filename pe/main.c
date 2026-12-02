@@ -17,6 +17,12 @@ float frac_duty;
 void initialize_peripheral(void);
 void control_algorithm(void);
 
+/* sets all to low */
+void timer0_isr(void) interrupt 1 {
+    TR0 = 0;
+    pwm = 0;
+}
+
 void timer1_isr(void) interrupt 3 {
     pwm = 1;
     TH1 = 0x9C; // 256 - 100 (counts) = 156
