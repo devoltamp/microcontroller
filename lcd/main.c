@@ -1,6 +1,6 @@
 #include <reg51.h>
 
-sfr lcd_data_port = 0x90;   /* port 1 */
+sfr lcd_data_port = P1;
 sbit rs = P2^0;
 sbit rw = P2^1;
 sbit en = P2^2;
@@ -13,7 +13,6 @@ void lcd_string(char row, char pos, char *str);
 void delay(unsigned int count);
 
 void main(){
-
     lcd_init();
     lcd_string(0, 0, "Hello There!");
     lcd_string(1, 0, "General Kernobi");
@@ -45,7 +44,6 @@ void lcd_string(char row, char pos, char *str) {
 }
 
 void lcd_command(unsigned char cmd){
-
     /* here the cmd is given */
     lcd_data_port = cmd;
     rs = 0;     /* command mode */
@@ -59,9 +57,8 @@ void lcd_command(unsigned char cmd){
 }
 
 void lcd_char(unsigned char char_data){
-
     lcd_data_port = char_data;
-    rs = 1;     /* data mode (fixed) */
+    rs = 1;     /* data mode ~ the change */
     rw = 0;     /* write mode */
 
     en = 1;
@@ -79,7 +76,6 @@ void lcd_print(char *str) {
 }
 
 void delay(unsigned int count){
-
     unsigned int i, j;
     for (i = 0; i < count; i++){
         for (j = 0; j < 112; j++){
@@ -94,4 +90,13 @@ void delay(unsigned int count){
  * according to the hex #n passed,
  * things will happen accordingly
  *
+ * †(2)
+ * rs - reg. select, rs = 0; command reg., rs = 1; data reg.
+ *
+ * †(3)
+ * rw - read/write, rw = 0; write mode, rw = 1; read mode
+ *
+ * †(4)
+ * en - enable, that latches data/cmd on a
+ * high to low pulse
  */
