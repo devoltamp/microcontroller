@@ -1,7 +1,6 @@
 #include <reg51.h>
 
-void initialize_peripheral(void);
-void control_algorithm(void);
+sbit pwm = P1^0;
 
 float V_ref;
 float V_feed;
@@ -15,20 +14,24 @@ float pre_int_out;
 float pi_out;
 float frac_duty;
 
-sbit pwm = P1^0;
+void initialize_peripheral(void);
+void control_algorithm(void);
 
-void main(void)
-{
+void timer1_isr(void) interrupt 3 {
+    pwm = 1;
+    TH1 = 0x9C; // 256 - 100 (counts) = 156
+    TL1 = 0x9C;
+}
+
+void main(void){
     initialize_peripheral();
 
-    while (1)
-    {
+    while (1){
         control_algorithm();
     }
 }
 
-void initialize_peripheral(void)
-{
+void initialize_peripheral(void){
     EA = 1;
     EX0 = 1;
     IT0 = 1;
@@ -44,8 +47,7 @@ void initialize_peripheral(void)
     TMOD = 0x22; // 8-bit auto-reload for Timer 0 & Timer 1
 }
 
-void control_algorithm(void)
-{
+void control_algorithm(void){
     error_signal = V_ref - V_feed;
     signal_after_ki = ki * error_signal;
 
@@ -55,11 +57,4 @@ void control_algorithm(void)
 
     pi_out = (kp * error_signal) + int_out;
     frac_duty = (pi_out + 468.0) / 936.0;
-}
-
-void timer1_isr(void) interrupt 3
-{
-    pwm = 1;
-    TH1 = 0x9C; // 256 - 100 (counts) = 156
-    TL1 = 0x9C;
 }
