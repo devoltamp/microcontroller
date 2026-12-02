@@ -1,6 +1,6 @@
 #include <reg51.h>
 
-unsigned char sw_seq[8] = {0x01, 0x05, 0x04, 0x06, 0x02, 0x0F, 0x08, 0x09};
+unsigned char sw_seq[8] = {0x01, 0x05, 0x04, 0x06, 0x02, 0x0A, 0x08, 0x09};
 sbit direction = P2^0;
 unsigned char p, n = 0, i;
 
@@ -8,21 +8,20 @@ void modify_n(void);
 void _delay(void);
 
 void modify_n(void){
+    /* forward */
     if (direction == 0){
         n++;
-        if (n == 8){
-            n = 0;
-        }
-        if (n > 7){
+        if (n >= 8){
             n = 0;
         }
     }
+    /* rev. */
     else if (direction == 1){
         if (n == 0){
             n = 7;
         }
         else{
-            n = n - 1;
+            n--;
         }
         if (n > 7){
             n = 7;
@@ -46,5 +45,6 @@ void main(void){
             modify_n();
             _delay();
         }
+        /* it's gonna run it 7 times */
     }
 }
