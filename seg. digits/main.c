@@ -21,18 +21,17 @@ void seg_my_n(unsigned int x){
 
     for (i = 0; i < 5; i++){
         z = my_pow(10, n);          /* 10^4, 10^3, 10^2, 10^1, 10^0 */
-        result_seg[i] = temp / z;   /* Extract leftmost digit */
-        temp = temp % z;            /* Remove extracted digit */
+        result_seg[i] = temp / z;   /* extract leftmost digit */
+        temp = temp % z;            /* remove extracted digit */
         n--;
     }
 }
 
 unsigned int my_pow(unsigned int x2, unsigned int x3){
-    unsigned int result = 1;[cite: 13, 16]
+    unsigned int result = 1;
     unsigned char j;
 
-    for (j = 1; j <= x3; j++)
-    {
+    for (j = 1; j <= x3; j++){
         result *= x2;               /* result = result * 10 */
     }
     return result;
